@@ -110,11 +110,12 @@ app.post('/api/admin/login', (req, res) => {
 // nothing changes for local dev.
 
 const storage = multer.memoryStorage();
+const MAX_PDF_SIZE_BYTES = 50 * 1024 * 1024;
 
 const upload = multer({
   storage,
   limits: {
-    fileSize: 10 * 1024 * 1024, // 10 Mo maximum par PDF
+    fileSize: MAX_PDF_SIZE_BYTES, // 50 Mo maximum par PDF
   },
   fileFilter: (req, file, cb) => {
     if (file.mimetype === 'application/pdf') {
@@ -124,6 +125,21 @@ const upload = multer({
     }
   },
 });
+
+const parseDocumentUpload = (req, res, next) => {
+  upload.fields([
+    { name: 'documentTarification', maxCount: 1 },
+    { name: 'documentParticipation', maxCount: 1 },
+  ])(req, res, (error) => {
+    if (error instanceof multer.MulterError && error.code === 'LIMIT_FILE_SIZE') {
+      return res.status(413).json({ error: 'Chaque fichier PDF doit faire 50 Mo maximum.' });
+    }
+    if (error) {
+      return res.status(400).json({ error: error.message || 'Les fichiers PDF sont invalides.' });
+    }
+    next();
+  });
+};
 
 
 // ─── PACKS ────────────────────────────────────────────────
@@ -598,10 +614,7 @@ app.patch('/api/exposants/:id/stand', requireAdmin, async (req, res) => {
 
 app.post(
   '/api/exposants/:id/documents',
-  upload.fields([
-    { name: 'documentTarification', maxCount: 1 },
-    { name: 'documentParticipation', maxCount: 1 },
-  ]),
+  parseDocumentUpload,
   async (req, res) => {
     const { id } = req.params;
     const files = req.files || {};
