@@ -1,6 +1,6 @@
 import { PACKS, DROITS_INTERVENTION } from '../../constants/packs';
 import { getStatutLabel } from '../../constants/admin';
-import { getAssetUrl } from '../../services/api';
+
 import './ExposantPreviewModal.css';
 
 function ExposantPreviewModal({ exposant, onClose }) {
@@ -8,8 +8,8 @@ function ExposantPreviewModal({ exposant, onClose }) {
 
   const pack = exposant.pack || PACKS.find((p) => p.id === exposant.packId);
   const statut = getStatutLabel(exposant.statutContrat);
-  const documentTarificationUrl = getAssetUrl(exposant.documentTarificationSigneUrl);
-  const documentParticipationUrl = getAssetUrl(exposant.documentParticipationSigneUrl);
+  const documentTarificationUrl = exposant.documentTarificationSignedUrl;
+const documentParticipationUrl = exposant.documentParticipationSignedUrl;
 
   return (
     <div className="modal-overlay" onClick={onClose}>

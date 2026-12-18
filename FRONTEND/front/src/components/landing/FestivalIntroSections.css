@@ -1,0 +1,591 @@
+/* ============================================================================
+   KIDS WORLD FESTIVAL — Intro & World Tour Sections
+   ============================================================================ */
+
+.festival-intro {
+  overflow-x: clip;
+}
+
+/* ============================================================================
+   SECTION 1 : DÉCOUVREZ LE KIDS WORLD FESTIVAL (Centrée + Décor Animé)
+   ============================================================================ */
+
+.festival-intro__about {
+  position: relative;
+  padding: clamp(5rem, 9vw, 7.5rem) 0;
+  background:
+    radial-gradient(ellipse at 10% 85%, rgba(6, 214, 160, 0.13), transparent 34%),
+    radial-gradient(ellipse at 92% 16%, rgba(255, 209, 102, 0.24), transparent 34%),
+    linear-gradient(150deg, #fffaf1 0%, var(--color-bg-light, #FFF8F0) 68%, #ffffff 100%);
+  overflow: hidden;
+}
+
+.festival-intro__about-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.festival-intro__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(44px);
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.festival-intro__orb--warm {
+  top: -10%;
+  left: -6%;
+  width: 22rem;
+  height: 22rem;
+  background: rgba(255, 107, 53, 0.16);
+  transform: translate3d(0, calc(var(--stage-p, 0) * -40px), 0);
+}
+
+.festival-intro__orb--sky {
+  right: -6%;
+  bottom: -14%;
+  width: 24rem;
+  height: 24rem;
+  background: rgba(27, 73, 101, 0.13);
+  transform: translate3d(0, calc(var(--stage-p, 0) * 40px), 0);
+}
+
+.festival-intro__decor-globe {
+  position: absolute;
+  top: 14%;
+  left: clamp(1.5rem, 6vw, 6rem);
+  width: clamp(3.6rem, 6vw, 5.4rem);
+  color: rgba(27, 73, 101, 0.16);
+  transform: translate3d(0, calc(var(--stage-p, 0) * -28px), 0)
+    rotate(calc(var(--stage-p, 0) * -18deg));
+  animation: gentleFloat 6.5s ease-in-out infinite;
+}
+
+.festival-intro__decor-plane {
+  position: absolute;
+  top: 18%;
+  right: clamp(1.5rem, 7vw, 6.5rem);
+  width: clamp(2.6rem, 4.5vw, 3.8rem);
+  color: rgba(255, 107, 53, 0.32);
+  transform: translate3d(calc(var(--stage-p, 0) * -32px), calc(var(--stage-p, 0) * 20px), 0)
+    rotate(-14deg);
+  animation: planeGlide 5.5s ease-in-out infinite;
+}
+
+.festival-intro__decor-stamp {
+  position: absolute;
+  right: clamp(1rem, 5vw, 4.5rem);
+  bottom: -1.75rem;
+  width: clamp(5.5rem, 10vw, 8.5rem);
+  color: rgba(255, 159, 28, 0.18);
+  transform: translate3d(0, calc(var(--stage-p, 0) * 25px), 0)
+    rotate(calc(12deg + var(--stage-p, 0) * 32deg));
+}
+
+.festival-intro__decor-globe svg,
+.festival-intro__decor-plane svg,
+.festival-intro__decor-stamp svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.festival-intro__decor-sparkle {
+  position: absolute;
+  color: var(--color-primary);
+  opacity: 0.35;
+  font-size: 1.25rem;
+  animation: sparkleTwinkle 3.4s ease-in-out infinite;
+}
+
+.festival-intro__decor-sparkle--1 {
+  bottom: 20%;
+  left: 11%;
+}
+
+.festival-intro__decor-sparkle--2 {
+  top: 48%;
+  right: 9%;
+  animation-delay: 1.4s;
+  color: var(--color-accent-dark);
+}
+
+.festival-intro__about-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 840px;
+  text-align: center;
+}
+
+.festival-intro__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: var(--space-md, 1rem);
+  color: var(--color-primary);
+}
+
+.festival-intro__eyebrow svg {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--color-primary);
+  transform: rotate(-12deg);
+  animation: planeGlide 4.8s ease-in-out infinite;
+}
+
+.festival-intro__eyebrow span {
+  font-size: 0.9rem;
+  color: var(--color-accent-dark);
+}
+
+.festival-intro__description {
+  max-width: 760px;
+  margin: var(--space-lg, 1.5rem) auto 0;
+  color: var(--color-text-muted, #636E72);
+  font-size: clamp(1.06rem, 1.5vw, 1.22rem);
+  line-height: 1.85;
+}
+
+/* ============================================================================
+   SECTION 2 : UN VOYAGE AUTOUR DU MONDE (Cartes Drapeaux + Route Aérienne)
+   ============================================================================ */
+
+.festival-intro__countries {
+  position: relative;
+  padding: clamp(4.5rem, 8vw, 7rem) 0;
+  background:
+    radial-gradient(ellipse at 96% 72%, rgba(244, 114, 92, 0.14), transparent 30%),
+    radial-gradient(ellipse at 3% 18%, rgba(91, 163, 213, 0.15), transparent 30%),
+    radial-gradient(ellipse at 52% 5%, rgba(255, 194, 71, 0.14), transparent 30%),
+    #ffffff;
+}
+
+.festival-intro__countries .container {
+  position: relative;
+}
+
+.festival-intro__route {
+  position: relative;
+  max-width: 860px;
+  height: 82px;
+  margin: 0 auto -0.9rem;
+  color: rgba(255, 107, 53, 0.42);
+  pointer-events: none;
+}
+
+.festival-intro__route svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.festival-intro__route-node {
+  fill: #ffffff;
+  stroke: rgba(27, 73, 101, 0.3);
+  stroke-width: 2.5;
+  transition: fill 260ms ease, stroke 260ms ease;
+}
+
+.festival-intro__route-node.is-active {
+  fill: var(--color-primary);
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
+.festival-intro__route-plane {
+  position: absolute;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-primary);
+  transform: translate(-50%, -62%) rotate(12deg);
+  transition:
+    left 580ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 580ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 6px 12px rgba(255, 107, 53, 0.25));
+}
+
+.festival-intro__route-plane svg {
+  width: 100%;
+  height: 100%;
+}
+
+.festival-intro__country-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl, 2rem);
+  max-width: 960px;
+  margin: 0 auto;
+  perspective: 1100px;
+}
+
+.festival-intro__country-card {
+  position: relative;
+  min-height: 215px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md, 1rem);
+  padding: var(--space-xl, 2rem);
+  overflow: hidden;
+  background: linear-gradient(150deg, #fff 28%, var(--country-tint, #fff8ec));
+  border: 1.5px solid rgba(11, 37, 69, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 14px 38px rgba(11, 37, 69, 0.09), inset 0 4px 0 var(--country-accent, #f8961e);
+  transform: rotate(-1deg);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms ease,
+    border-color 300ms ease;
+}
+
+.festival-intro__country-card::before {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  width: 3.1rem;
+  height: 3.1rem;
+  border: 1px dashed var(--country-accent, #f8961e);
+  border-radius: 50%;
+  content: '';
+  opacity: 0.48;
+  transition: transform 420ms ease, opacity 300ms ease;
+}
+
+.festival-intro__country-card--algeria {
+  --country-accent: #3d9b70;
+  --country-tint: #f1faf3;
+}
+
+.festival-intro__country-card--italy {
+  --country-accent: #dc7064;
+  --country-tint: #fff4ef;
+}
+
+.festival-intro__country-card--turkey {
+  --country-accent: #e04b54;
+  --country-tint: #fff1f2;
+}
+
+.festival-intro__country-card:nth-child(2) {
+  transform: translateY(-12px) rotate(1deg);
+}
+
+.festival-intro__country-card:nth-child(3) {
+  transform: rotate(-0.5deg);
+}
+
+.festival-intro__country-card:hover,
+.festival-intro__country-card:focus-visible {
+  z-index: 2;
+  transform: translateY(-10px) rotateX(4deg) rotateY(0deg) scale(1.035);
+  border-color: var(--country-accent, #f8961e);
+  box-shadow: 0 24px 50px rgba(11, 37, 69, 0.17), inset 0 5px 0 var(--country-accent, #f8961e);
+}
+
+.festival-intro__country-card:focus-visible {
+  outline: 3px solid var(--country-accent, #f8961e);
+  outline-offset: 4px;
+}
+
+.festival-intro__country-card:hover::before,
+.festival-intro__country-card:focus-visible::before {
+  opacity: 0.9;
+  transform: rotate(180deg) scale(1.16);
+}
+
+.festival-intro__country-flag {
+  display: grid;
+  width: 116px;
+  height: 82px;
+  place-items: center;
+  background: #fff;
+  border: 5px solid #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(11, 37, 69, 0.15), 0 0 0 1px rgba(11, 37, 69, 0.07);
+  transform: rotate(-2deg);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease;
+}
+
+.festival-intro__country-card:hover .festival-intro__country-flag,
+.festival-intro__country-card:focus-visible .festival-intro__country-flag {
+  transform: rotate(2deg) scale(1.08);
+  box-shadow: 0 12px 28px rgba(11, 37, 69, 0.2), 0 0 0 4px rgba(248, 150, 30, 0.16);
+}
+
+.festival-intro__flag {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.festival-intro__country-card h3 {
+  margin: 0;
+  color: var(--color-secondary-dark, #0b2545);
+  font-family: var(--font-display, inherit);
+  font-size: var(--fs-xl, 1.35rem);
+  transition: color 250ms ease, transform 250ms ease;
+}
+
+.festival-intro__country-card:hover h3,
+.festival-intro__country-card:focus-visible h3 {
+  color: var(--country-accent, #f8961e);
+  transform: translateY(-2px);
+}
+
+.festival-intro__country-sparkle {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  color: var(--country-accent, #f8961e);
+  font-size: 1.1rem;
+  transition: transform 350ms ease;
+}
+
+.festival-intro__country-card:hover .festival-intro__country-sparkle,
+.festival-intro__country-card:focus-visible .festival-intro__country-sparkle {
+  transform: rotate(90deg) scale(1.35);
+}
+
+.festival-intro__luggage {
+  position: absolute;
+  right: 2%;
+  bottom: 0.7rem;
+  width: 2rem;
+  height: 2.4rem;
+  border: 2px solid #ef9b35;
+  border-radius: 5px;
+  opacity: 0.5;
+  transform: rotate(12deg);
+}
+
+.festival-intro__luggage::before {
+  position: absolute;
+  top: -0.55rem;
+  left: 0.45rem;
+  width: 0.8rem;
+  height: 0.5rem;
+  border: 2px solid #ef9b35;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  content: '';
+}
+
+.festival-intro__luggage span:first-child {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.45rem;
+  width: 2px;
+  background: #ef9b35;
+}
+
+.festival-intro__luggage span:last-child {
+  position: absolute;
+  bottom: -0.3rem;
+  left: 0.25rem;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: #ef9b35;
+  box-shadow: 1.1rem 0 #ef9b35;
+}
+
+/* ============================================================================
+   SECTION 3 : AU PROGRAMME
+   ============================================================================ */
+
+.festival-intro__program {
+  position: relative;
+  min-height: 190px;
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 88% 55%, rgba(76, 175, 150, 0.14), transparent 28%),
+    linear-gradient(145deg, #fff0da, #fff 72%);
+}
+
+.festival-intro__program::before,
+.festival-intro__program::after {
+  position: absolute;
+  width: 11rem;
+  height: 11rem;
+  border: 1px dashed rgba(239, 155, 53, 0.28);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.festival-intro__program::before {
+  top: -7rem;
+  left: -3rem;
+}
+
+.festival-intro__program::after {
+  right: 5%;
+  bottom: -8rem;
+  border-color: rgba(76, 175, 150, 0.32);
+}
+
+.festival-intro__program .section-header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0;
+}
+
+.festival-intro__program-teasers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.festival-intro__teaser-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(27, 73, 101, 0.12);
+  box-shadow: 0 6px 18px rgba(11, 37, 69, 0.06);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: var(--fw-medium);
+  color: var(--color-secondary-dark);
+}
+
+.festival-intro__teaser-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.festival-intro__program-route {
+  position: absolute;
+  top: 50%;
+  right: 8%;
+  width: 3rem;
+  color: #ed8c35;
+  transform: translateY(-50%) rotate(14deg);
+}
+
+.festival-intro__program-route svg {
+  display: block;
+  width: 100%;
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .festival-intro__about,
+  .festival-intro__countries,
+  .festival-intro__program {
+    padding: var(--space-2xl, 3rem) 0;
+  }
+
+  .festival-intro__decor-globe,
+  .festival-intro__decor-plane {
+    opacity: 0.55;
+    width: 2.5rem;
+  }
+
+  .festival-intro__route {
+    display: none;
+  }
+
+  .festival-intro__country-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg, 1.5rem);
+    max-width: 380px;
+    margin-top: var(--space-xl, 2rem);
+  }
+
+  .festival-intro__country-card,
+  .festival-intro__country-card:nth-child(2),
+  .festival-intro__country-card:nth-child(3) {
+    min-height: 175px;
+    transform: none;
+  }
+
+  .festival-intro__country-card:hover {
+    transform: translateY(-5px) scale(1.015);
+  }
+
+  .festival-intro__program-route {
+    top: auto;
+    right: 1rem;
+    bottom: 0.6rem;
+    width: 2rem;
+    transform: rotate(14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festival-intro__orb,
+  .festival-intro__decor-globe,
+  .festival-intro__decor-plane,
+  .festival-intro__decor-stamp,
+  .festival-intro__decor-sparkle,
+  .festival-intro__eyebrow svg {
+    animation: none;
+    transform: none;
+  }
+
+  .festival-intro__country-card,
+  .festival-intro__country-flag,
+  .festival-intro__country-card h3,
+  .festival-intro__country-card::before,
+  .festival-intro__country-sparkle,
+  .festival-intro__route-plane {
+    transition: none;
+  }
+}
+
+/* ============================================================================
+   KEYFRAMES
+   ============================================================================ */
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes planeGlide {
+  0%,
+  100% {
+    translate: -4px 2px;
+  }
+  50% {
+    translate: 6px -6px;
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.9) rotate(0deg);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.18) rotate(22deg);
+  }
+}

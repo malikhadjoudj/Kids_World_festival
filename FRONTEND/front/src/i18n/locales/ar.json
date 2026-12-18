@@ -2,7 +2,28 @@
   "event": {
     "tagline": "الرحلة الأخيرة قبل الدخول المدرسي"
   },
-   "eventLocation": {
+  "festivalIntro": {
+    "aboutBadge": "مرحباً بكم في المهرجان",
+    "aboutTitle": "اكتشفوا مهرجان Kids World Festival",
+    "aboutDescription": "مهرجان Kids World Festival فعالية مخصصة للأطفال والعائلات، تقدم تجربة غامرة تتيح اكتشاف بلدان مختلفة. على مدار أربعة أيام، سيستمتع الزوار بأجواء احتفالية واكتشافات وأنشطة في أجواء ودية.",
+    "countriesBadge": "استعدوا للانطلاق",
+    "countriesTitle": "رحلة حول العالم",
+    "countries": {
+      "algeria": "الجزائر",
+      "italy": "إيطاليا",
+      "turkey": "تركيا"
+    },
+    "programBadge": "قريباً",
+    "programTitle": "برنامج المهرجان",
+    "programSubtitle": "أنشطة وعروض استثنائية قيد التحضير لإبهار الصغار والكبار.",
+    "programTeasers": [
+      "عروض مسرحية",
+      "ورش إبداعية",
+      "ألعاب وسحوبات",
+      "لقاءات العلامات"
+    ]
+  },
+  "eventLocation": {
     "badge": "🎒 نسخة Back to School",
     "title": "مكان إقامة المهرجان",
     "datesLabel": "التواريخ",
@@ -62,7 +83,7 @@
     "step1Instruction": "الخطوة 1: أدخلوا معلومات طلب الشراء ثم قوموا بالتأكيد للانتقال إلى الخطوة 2.",
     "step2Instruction": "الخطوة 2: اطّلعوا على شروط المشاركة، أدخلوا اسمكم واسم شركتكم ثم قوموا بالتأكيد."
   },
- "howItWorks": {
+  "howItWorks": {
     "badge": "🔄 بسيط وسريع",
     "title": "كيف يعمل الأمر؟",
     "subtitle": "في 4 خطوات بسيطة، احجزوا مساحتكم في KIDS WORLD FESTIVAL.",

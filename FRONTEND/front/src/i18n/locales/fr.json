@@ -2,6 +2,27 @@
   "event": {
     "tagline": "Le Dernier Voyage Avant la Rentrée Scolaire"
   },
+  "festivalIntro": {
+    "aboutBadge": "Bienvenue au festival",
+    "aboutTitle": "Découvrez le Kids World Festival",
+    "aboutDescription": "Le Kids World Festival est un événement dédié aux enfants et aux familles, proposant une expérience immersive autour de la découverte de différents pays. Pendant quatre jours, les visiteurs pourront profiter d'un univers festif, de découvertes et d'activités dans une ambiance conviviale.",
+    "countriesBadge": "Embarquement immédiat",
+    "countriesTitle": "Un voyage autour du monde",
+    "countries": {
+      "algeria": "Algérie",
+      "italy": "Italie",
+      "turkey": "Turquie"
+    },
+    "programBadge": "Bientôt",
+    "programTitle": "Au programme",
+    "programSubtitle": "Des animations inédites en préparation pour émerveiller petits et grands.",
+    "programTeasers": [
+      "Spectacles sur scène",
+      "Ateliers créatifs",
+      "Jeux & Tombolas",
+      "Rencontres marques"
+    ]
+  },
   "eventLocation": {
     "badge": "🎒 Back to School Edition",
     "title": "Le Lieu du Festival",
