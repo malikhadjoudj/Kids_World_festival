@@ -35,8 +35,8 @@ function CountryFlag({ country }) {
 
   return (
     <svg className="festival-intro__flag" viewBox="0 0 90 60" role="img" aria-hidden="true">
-      <rect width="45" height="60" rx="3 0 0 3" fill="#006233" />
-      <rect x="45" width="45" height="60" rx="0 3 3 0" fill="#fff" />
+      <rect width="45" height="60" fill="#006233" />
+      <rect x="45" width="45" height="60" fill="#fff" />
       <circle cx="40" cy="30" r="23" fill="#d21034" />
       <circle cx="49" cy="30" r="18" fill="#fff" />
       <path
