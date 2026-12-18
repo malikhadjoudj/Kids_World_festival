@@ -21,7 +21,7 @@ function EventLocationSection() {
                 <span className="event-location__icon">📅</span>
                 <div>
                   <span className="event-location__meta-label">{t('eventLocation.datesLabel')}</span>
-                  <span className="event-location__meta-value">16 — 19 {t('eventLocation.september')}</span>
+                  <span className="event-location__meta-value">Septembre 2027</span>
                 </div>
               </div>
               <div className="event-location__meta-item">

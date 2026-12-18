@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const { PrismaClient } = require('@prisma/client');
+const supabase = require('./supabase');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
@@ -10,6 +11,8 @@ const { login, requireAdmin } = require('./auth');
 const app = express();
 const prisma = new PrismaClient();
 const port = process.env.PORT || 3000;
+const DOCUMENTS_BUCKET = process.env.SUPABASE_BUCKET || 'signed-documents';
+console.info(`Stockage des documents Supabase : bucket "${DOCUMENTS_BUCKET}"`);
 
 const normalizePackIds = (value, fallbackPackId) => {
   const rawIds = Array.isArray(value)
@@ -105,27 +108,23 @@ app.post('/api/admin/login', (req, res) => {
 // is attached to this service. UPLOADS_DIR is a manual override if needed.
 // Without either, it falls back to the local folder — same as before,
 // nothing changes for local dev.
-const uploadsDir = process.env.RAILWAY_VOLUME_MOUNT_PATH || process.env.UPLOADS_DIR || path.join(__dirname, 'uploads');
-if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
-app.use('/uploads', express.static(uploadsDir));
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    const exposantDir = path.join(uploadsDir, req.params.id);
-    if (!fs.existsSync(exposantDir)) fs.mkdirSync(exposantDir, { recursive: true });
-    cb(null, exposantDir);
-  },
-  filename: (req, file, cb) => {
-    cb(null, `${file.fieldname}_${Date.now()}.pdf`);
-  }
-});
+const storage = multer.memoryStorage();
+
 const upload = multer({
   storage,
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10 Mo maximum par PDF
+  },
   fileFilter: (req, file, cb) => {
-    if (file.mimetype === 'application/pdf') cb(null, true);
-    else cb(new Error('Seuls les fichiers PDF sont acceptés.'));
-  }
+    if (file.mimetype === 'application/pdf') {
+      cb(null, true);
+    } else {
+      cb(new Error('Seuls les fichiers PDF sont acceptés.'));
+    }
+  },
 });
+
 
 // ─── PACKS ────────────────────────────────────────────────
 
@@ -247,16 +246,71 @@ app.delete('/api/stands/:id', requireAdmin, async (req, res) => {
 // ─── EXPOSANTS ────────────────────────────────────────────
 
 // GET all exposants
-app.get('/api/exposants',requireAdmin, async (req, res) => {
+
+// GET all exposants — réservé à l'administration
+app.get('/api/exposants', requireAdmin, async (req, res) => {
   try {
+    const bucket = DOCUMENTS_BUCKET;
+
     const exposants = await prisma.exposant.findMany({
       include: { pack: true, stand: true },
       orderBy: { createdAt: 'desc' }
     });
-    res.json(exposants);
+
+    const exposantsAvecDocuments = await Promise.all(
+      exposants.map(async (exposant) => {
+        const {
+          documentTarificationSigneUrl,
+          documentParticipationSigneUrl,
+          ...autresDonnees
+        } = exposant;
+
+        const canSignTarification =
+          Boolean(documentTarificationSigneUrl) &&
+          !documentTarificationSigneUrl.startsWith('/uploads/');
+        const canSignParticipation =
+          Boolean(documentParticipationSigneUrl) &&
+          !documentParticipationSigneUrl.startsWith('/uploads/');
+
+        const [tarification, participation] = await Promise.all([
+          canSignTarification && bucket
+            ? supabase.storage.from(bucket).createSignedUrl(
+                documentTarificationSigneUrl,
+                600
+              )
+            : Promise.resolve({ data: null, error: null }),
+
+          canSignParticipation && bucket
+            ? supabase.storage.from(bucket).createSignedUrl(
+                documentParticipationSigneUrl,
+                600
+              )
+            : Promise.resolve({ data: null, error: null })
+        ]);
+
+        if (tarification.error) {
+          console.warn('Signed URL tarification indisponible :', tarification.error.message);
+        }
+        if (participation.error) {
+          console.warn('Signed URL participation indisponible :', participation.error.message);
+        }
+
+        return {
+          ...autresDonnees,
+          documentTarificationSigneUrl: canSignTarification ? undefined : documentTarificationSigneUrl,
+          documentParticipationSigneUrl: canSignParticipation ? undefined : documentParticipationSigneUrl,
+          documentTarificationSignedUrl: tarification.data?.signedUrl || null,
+          documentParticipationSignedUrl: participation.data?.signedUrl || null
+        };
+      })
+    );
+
+    res.json(exposantsAvecDocuments);
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: 'Impossible de récupérer les exposants.' });
+    console.error('Erreur récupération exposants :', error);
+    res.status(500).json({
+      error: 'Impossible de récupérer les exposants.'
+    });
   }
 });
 
@@ -275,17 +329,9 @@ app.delete('/api/exposants', requireAdmin, async (req, res) => {
       data: { status: 'disponible' },
     });
 
-    let deletedFolders = 0;
-    if (fs.existsSync(uploadsDir)) {
-      const entries = fs.readdirSync(uploadsDir, { withFileTypes: true });
-      entries.forEach((entry) => {
-        const entryPath = path.join(uploadsDir, entry.name);
-        fs.rmSync(entryPath, { recursive: true, force: true });
-        deletedFolders += 1;
-      });
-    }
+  
 
-    res.json({ success: true, deletedExposants, resetStands, deletedFolders });
+    res.json({ success: true, deletedExposants, resetStands });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Impossible de réinitialiser les données de test.' });
@@ -301,7 +347,14 @@ app.get('/api/exposants/:id', async (req, res) => {
       include: { pack: true, stand: true }
     });
     if (!exposant) return res.status(404).json({ error: 'Exposant introuvable.' });
-    res.json(exposant);
+
+const {
+  documentTarificationSigneUrl,
+  documentParticipationSigneUrl,
+  ...donneesPubliques
+} = exposant;
+
+res.json(donneesPubliques);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Impossible de récupérer l\'exposant.' });
@@ -542,6 +595,7 @@ app.patch('/api/exposants/:id/stand', requireAdmin, async (req, res) => {
 
 // ─── UPLOAD DOCUMENT SIGNÉ ────────────────────────────────
 
+
 app.post(
   '/api/exposants/:id/documents',
   upload.fields([
@@ -551,33 +605,88 @@ app.post(
   async (req, res) => {
     const { id } = req.params;
     const files = req.files || {};
+
     const tarificationFile = files.documentTarification?.[0];
     const participationFile = files.documentParticipation?.[0];
 
     if (!tarificationFile || !participationFile) {
-      return res.status(400).json({ error: 'Les deux documents (tarification et participation) sont requis.' });
+      return res.status(400).json({
+        error: 'Les deux documents (tarification et participation) sont requis.'
+      });
     }
 
+    const bucket = DOCUMENTS_BUCKET;
+    const uploadedPaths = [];
+
     try {
-      const documentTarificationSigneUrl = `/uploads/${id}/${tarificationFile.filename}`;
-      const documentParticipationSigneUrl = `/uploads/${id}/${participationFile.filename}`;
+      const existingExposant = await prisma.exposant.findUnique({
+        where: { id }
+      });
+
+      if (!existingExposant) {
+        return res.status(404).json({ error: 'Exposant introuvable.' });
+      }
+
+      const timestamp = Date.now();
+
+      const documentTarificationPath =
+        `${id}/documentTarification_${timestamp}.pdf`;
+
+      const documentParticipationPath =
+        `${id}/documentParticipation_${timestamp}.pdf`;
+
+      const { error: tarificationError } = await supabase.storage
+        .from(bucket)
+        .upload(documentTarificationPath, tarificationFile.buffer, {
+          contentType: 'application/pdf',
+          upsert: false
+        });
+
+      if (tarificationError) throw tarificationError;
+
+      uploadedPaths.push(documentTarificationPath);
+
+      const { error: participationError } = await supabase.storage
+        .from(bucket)
+        .upload(documentParticipationPath, participationFile.buffer, {
+          contentType: 'application/pdf',
+          upsert: false
+        });
+
+      if (participationError) throw participationError;
+
+      uploadedPaths.push(documentParticipationPath);
+
       const exposant = await prisma.exposant.update({
         where: { id },
         data: {
           hasUploadedDocuments: true,
-          documentTarificationSigneUrl,
-          documentParticipationSigneUrl,
+          documentTarificationSigneUrl: documentTarificationPath,
+          documentParticipationSigneUrl: documentParticipationPath,
           statutContrat: 'recu'
         }
       });
+
       sendAdminNotification(exposant, 'documents');
-      res.json(exposant);
+
+      res.json({ success: true });
     } catch (error) {
-      console.error(error);
-      res.status(500).json({ error: 'Impossible d\'enregistrer le document.' });
+      console.error('Erreur upload Supabase :', error);
+
+      if (uploadedPaths.length > 0) {
+        console.error(
+          'Les fichiers déjà envoyés sont conservés dans Supabase pour éviter toute perte :',
+          uploadedPaths
+        );
+      }
+
+      res.status(500).json({
+        error: 'Impossible d’enregistrer les documents.'
+      });
     }
   }
 );
+
 // ─── VISITES (tracking anonyme des visiteurs) ─────────────
 // Enregistre chaque chargement de page. Envoie une notification admin
 // uniquement pour la toute première visite d'un visitorId donné

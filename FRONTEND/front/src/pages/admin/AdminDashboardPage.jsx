@@ -8,6 +8,7 @@ import {
   fetchExposants,
   fetchPacks,
   fetchStands,
+  getAssetUrl,
   resetTestData,
 } from '../../services/api';
 import { getStatutLabel } from '../../constants/admin';
@@ -55,6 +56,25 @@ const enrichStandForDisplay = (stand, index) => {
     zone,
     angle: stand.angle ?? index * 30,
   };
+};
+
+const downloadPdf = async (url, fileName) => {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const file = await response.blob();
+    const objectUrl = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(objectUrl);
+  } catch (error) {
+    console.error('Téléchargement du document impossible :', error);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
 };
 
 const readAdminData = async () => {
@@ -364,6 +384,34 @@ function AdminDashboardPage() {
                       <div className="admin-table__company">
                         <strong>{exposant.raisonSociale}</strong>
                         <span>{exposant.activite}</span>
+                        {(exposant.hasUploadedDocuments || exposant.documentTarificationSignedUrl || exposant.documentParticipationSignedUrl) && (
+                          <div className="admin-table__documents">
+                            {[
+                              {
+                                label: 'Tarification',
+                                url: exposant.documentTarificationSignedUrl || getAssetUrl(exposant.documentTarificationSigneUrl),
+                                fileName: `Bon_de_commande_${exposant.raisonSociale || 'exposant'}.pdf`,
+                              },
+                              {
+                                label: 'Participation',
+                                url: exposant.documentParticipationSignedUrl || getAssetUrl(exposant.documentParticipationSigneUrl),
+                                fileName: `Conditions_participation_${exposant.raisonSociale || 'exposant'}.pdf`,
+                              },
+                            ].map((document) => (
+                              <span className="admin-table__document" key={document.label}>
+                                <span>{document.label}</span>
+                                {document.url ? (
+                                  <>
+                                    <a href={document.url} target="_blank" rel="noreferrer">Voir</a>
+                                    <button type="button" onClick={() => downloadPdf(document.url, document.fileName)}>Télécharger</button>
+                                  </>
+                                ) : (
+                                  <span className="admin-table__document-missing">Lien indisponible</span>
+                                )}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </td>
                     <td>{exposant.nomPrenom}</td>
