@@ -11,6 +11,8 @@ const { login, requireAdmin } = require('./auth');
 const app = express();
 const prisma = new PrismaClient();
 const port = process.env.PORT || 3000;
+const DOCUMENTS_BUCKET = process.env.SUPABASE_BUCKET || 'signed-documents';
+console.info(`Stockage des documents Supabase : bucket "${DOCUMENTS_BUCKET}"`);
 
 const normalizePackIds = (value, fallbackPackId) => {
   const rawIds = Array.isArray(value)
@@ -248,7 +250,7 @@ app.delete('/api/stands/:id', requireAdmin, async (req, res) => {
 // GET all exposants — réservé à l'administration
 app.get('/api/exposants', requireAdmin, async (req, res) => {
   try {
-    const bucket = process.env.SUPABASE_BUCKET;
+    const bucket = DOCUMENTS_BUCKET;
 
     const exposants = await prisma.exposant.findMany({
       include: { pack: true, stand: true },
@@ -263,15 +265,22 @@ app.get('/api/exposants', requireAdmin, async (req, res) => {
           ...autresDonnees
         } = exposant;
 
+        const canSignTarification =
+          Boolean(documentTarificationSigneUrl) &&
+          !documentTarificationSigneUrl.startsWith('/uploads/');
+        const canSignParticipation =
+          Boolean(documentParticipationSigneUrl) &&
+          !documentParticipationSigneUrl.startsWith('/uploads/');
+
         const [tarification, participation] = await Promise.all([
-          documentTarificationSigneUrl
+          canSignTarification && bucket
             ? supabase.storage.from(bucket).createSignedUrl(
                 documentTarificationSigneUrl,
                 600
               )
             : Promise.resolve({ data: null, error: null }),
 
-          documentParticipationSigneUrl
+          canSignParticipation && bucket
             ? supabase.storage.from(bucket).createSignedUrl(
                 documentParticipationSigneUrl,
                 600
@@ -279,11 +288,17 @@ app.get('/api/exposants', requireAdmin, async (req, res) => {
             : Promise.resolve({ data: null, error: null })
         ]);
 
-        if (tarification.error) throw tarification.error;
-        if (participation.error) throw participation.error;
+        if (tarification.error) {
+          console.warn('Signed URL tarification indisponible :', tarification.error.message);
+        }
+        if (participation.error) {
+          console.warn('Signed URL participation indisponible :', participation.error.message);
+        }
 
         return {
           ...autresDonnees,
+          documentTarificationSigneUrl: canSignTarification ? undefined : documentTarificationSigneUrl,
+          documentParticipationSigneUrl: canSignParticipation ? undefined : documentParticipationSigneUrl,
           documentTarificationSignedUrl: tarification.data?.signedUrl || null,
           documentParticipationSignedUrl: participation.data?.signedUrl || null
         };
@@ -600,7 +615,7 @@ app.post(
       });
     }
 
-    const bucket = process.env.SUPABASE_BUCKET;
+    const bucket = DOCUMENTS_BUCKET;
     const uploadedPaths = [];
 
     try {
@@ -659,12 +674,10 @@ app.post(
       console.error('Erreur upload Supabase :', error);
 
       if (uploadedPaths.length > 0) {
-        await supabase.storage
-          .from(bucket)
-          .remove(uploadedPaths)
-          .catch((cleanupError) => {
-            console.error('Erreur nettoyage Supabase :', cleanupError);
-          });
+        console.error(
+          'Les fichiers déjà envoyés sont conservés dans Supabase pour éviter toute perte :',
+          uploadedPaths
+        );
       }
 
       res.status(500).json({
