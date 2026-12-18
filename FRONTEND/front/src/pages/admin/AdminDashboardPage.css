@@ -219,7 +219,7 @@
   background: white;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  overflow: hidden;
+  overflow-x: auto;
 }
 
 .admin-table {
@@ -233,7 +233,7 @@
 }
 
 .admin-table th {
-  padding: var(--space-sm) var(--space-md);
+  padding: var(--space-sm) 0.75rem;
   font-size: 10px;
   font-weight: var(--fw-semibold);
   color: var(--color-text-muted);
@@ -244,7 +244,7 @@
 }
 
 .admin-table td {
-  padding: var(--space-sm) var(--space-md);
+  padding: var(--space-sm) 0.75rem;
   font-size: var(--fs-sm);
   border-bottom: 1px solid #f0f0f2;
   vertical-align: middle;
@@ -287,6 +287,54 @@
   margin-top: 1px;
 }
 
+.admin-table__documents {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-border);
+}
+
+.admin-table__document {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.admin-table__document > span:first-child {
+  min-width: 82px;
+  margin: 0;
+  font-weight: var(--fw-semibold);
+}
+
+.admin-table__document a,
+.admin-table__document button {
+  padding: 2px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--color-secondary);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-table__document a:hover,
+.admin-table__document button:hover {
+  border-color: var(--color-secondary);
+  background: var(--color-secondary-dark);
+  color: #fff;
+}
+
+.admin-table__document .admin-table__document-missing {
+  margin: 0;
+  color: var(--color-danger);
+}
+
 /* Pack badge */
 .admin-table__pack-badge {
   display: inline-flex;
@@ -297,7 +345,9 @@
   border-radius: var(--radius-sm);
   font-size: 11px;
   font-weight: var(--fw-medium);
-  white-space: nowrap;
+  white-space: normal;
+  line-height: 1.35;
+  max-width: 230px;
   color: var(--color-secondary);
   border: 1px solid var(--color-border);
 }
@@ -385,23 +435,26 @@
 }
 
 .admin-table__action {
-  min-width: 42px;
-  height: 28px;
-  padding: 0 8px;
-  display: flex;
+  min-width: 52px;
+  height: 30px;
+  padding: 0 10px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-sm);
-  font-size: var(--fs-sm);
-  background: transparent;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--color-secondary-dark);
+  background: #f4f6f8;
   cursor: pointer;
-  transition: background var(--transition-fast);
-  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+  border: 1px solid var(--color-border);
 }
 
 .admin-table__action:hover {
-  background: var(--color-bg-cream);
-  border-color: var(--color-border);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
 }
 
 /* Empty state */
