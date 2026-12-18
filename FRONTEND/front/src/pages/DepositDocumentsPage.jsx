@@ -8,6 +8,7 @@ const DOCS = [
   { key: 'documentTarification', label: 'Bon de commande / tarification signé' },
   { key: 'documentParticipation', label: 'Règlement intérieur / condition de participation signé' },
 ];
+const MAX_PDF_SIZE_BYTES = 50 * 1024 * 1024;
 
 function DepositDocumentsPage() {
   const [files, setFiles] = useState({ documentTarification: null, documentParticipation: null });
@@ -20,7 +21,12 @@ function DepositDocumentsPage() {
       alert("Veuillez sélectionner un fichier PDF valide.");
       return;
     }
+    if (selectedFile.size > MAX_PDF_SIZE_BYTES) {
+      setUploadError('Chaque fichier PDF doit faire 50 Mo maximum.');
+      return;
+    }
     setFiles((prev) => ({ ...prev, [key]: selectedFile }));
+    setUploadError(null);
     setUploadStatus('idle');
   };
 
@@ -139,7 +145,7 @@ function DepositDocumentsPage() {
                               hidden
                             />
                           </label>
-                          <span className="deposit-dropzone__hint">Format accepté : .pdf (Max. 5 MB)</span>
+                          <span className="deposit-dropzone__hint">Format accepté : .pdf (Max. 50 Mo)</span>
                         </>
                       ) : (
                         <div className="deposit-file-preview">
