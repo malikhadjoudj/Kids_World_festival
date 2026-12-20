@@ -4,10 +4,10 @@ import Button from './Button';
 import './Navbar.css';
 
 const NAV_LINKS = [
-  { label: 'Accueil', href: '#accueil' },
-  { label: 'Nos Formules', href: '#formules' },
-  { label: 'Comment ça marche', href: '#etapes' },
-  { label: 'Pourquoi participer', href: '#avantages' },
+  { label: 'Accueil', href: '/#accueil' },
+  { label: 'Nos Formules', href: '/#formules' },
+  { label: 'Comment ça marche', href: '/#etapes' },
+  { label: 'Présentation', href: '#presentation' },
 ];
 
 function Navbar() {
@@ -33,7 +33,7 @@ function Navbar() {
     <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`} id="navbar">
       <div className="navbar__container container">
         {/* Logo */}
-        <a href="#accueil" className="navbar__logo" onClick={closeMenu}>
+        <a href="/#accueil" className="navbar__logo" onClick={closeMenu}>
           <span className="navbar__logo-icon">🌍</span>
           <div className="navbar__logo-text">
             <span className="navbar__logo-name">KIDS WORLD</span>
@@ -55,7 +55,7 @@ function Navbar() {
             </li>
           ))}
           <li className="navbar__links-cta">
-            <Button variant="primary" size="sm" href="#formules" onClick={closeMenu}>
+            <Button variant="primary" size="sm" href="/#formules" onClick={closeMenu}>
               Réserver votre stand
             </Button>
           </li>
@@ -64,7 +64,7 @@ function Navbar() {
           <button type="button" className="navbar__lang-btn navbar__lang-btn--desktop" onClick={toggleLanguage}>
             {i18n.language === 'ar' ? 'FR' : 'العربية'}
           </button>
-          <Button variant="primary" size="sm" href="#formules">
+          <Button variant="primary" size="sm" href="/#formules">
             {t('nav.reserver')}
           </Button>
         </div>

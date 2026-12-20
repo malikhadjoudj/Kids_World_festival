@@ -7,6 +7,7 @@ import EventLocationSection from '../components/landing/EventLocationSection';
 import PacksSection from '../components/landing/PacksSection';
 import HowItWorks from '../components/landing/HowItWorks';
 import EventHighlights from '../components/landing/EventHighlights';
+import PartnerPresentation from '../components/landing/PartnerPresentation';
 import CTASection from '../components/landing/CTASection';
 
 function LandingPage() {
@@ -105,6 +106,9 @@ function LandingPage() {
         </div>
         <div className="fade-in-section scroll-stage">
           <EventHighlights />
+        </div>
+        <div className="fade-in-section scroll-stage">
+          <PartnerPresentation />
         </div>
         <div className="fade-in-section scroll-stage">
           <CTASection />
