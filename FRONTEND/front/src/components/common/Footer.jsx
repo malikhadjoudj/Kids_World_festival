@@ -41,10 +41,10 @@ function Footer() {
             <div className="footer__col">
               <h4 className="footer__col-title">{t('footer.navTitle')}</h4>
               <ul className="footer__col-links">
-                <li><a href="#accueil">{t('nav.accueil')}</a></li>
-                <li><a href="#formules">{t('nav.formules')}</a></li>
-                <li><a href="#etapes">{t('nav.etapes')}</a></li>
-                <li><a href="#avantages">{t('nav.avantages')}</a></li>
+                <li><a href="/#accueil">{t('nav.accueil')}</a></li>
+                <li><a href="/#formules">{t('nav.formules')}</a></li>
+                <li><a href="/#etapes">{t('nav.etapes')}</a></li>
+                <li><a href="/#presentation">Présentation</a></li>
               </ul>
             </div>
 
@@ -52,7 +52,7 @@ function Footer() {
             <div className="footer__col">
               <h4 className="footer__col-title">{t('footer.infosTitle')}</h4>
               <ul className="footer__col-links">
-                <li><a href="#formules">{t('footer.grille')}</a></li>
+                <li><a href="/#formules">{t('footer.grille')}</a></li>
                 <li><a href="#">{t('footer.cgv')}</a></li>
                 <li><a href="#">{t('footer.confidentialite')}</a></li>
               </ul>
